@@ -1,0 +1,46 @@
+import random  # This lets us generate random numbers
+
+# FUNCTION: A function is like a recipe — you write it once and can use it many times
+def roll_dice():
+    """This function simulates rolling a single 6-sided dice"""
+    result = random.randint(1, 6)  # Pick a random number from 1 to 6
+    return result  # Give the result back to whoever called this function
+
+def show_result(number):
+    """This function checks the result and says something about it"""
+    print(f"You rolled a {number}!")
+    
+    # CONDITIONAL STATEMENT: if/elif/else checks different conditions
+    if number == 6:
+        print("Amazing! That's the highest roll!")
+    elif number == 1:
+        print("Oops! That's the lowest roll.")
+    elif number >= 4:
+        print("Nice roll!")
+    else:
+        print("Better luck next time!")
+
+def main():
+    print("Welcome to the Dice Rolling Simulator!")
+    print("--------------------------------------")
+    
+    # LOOP: A while loop keeps going until we decide to stop
+    while True:
+        print("\nWhat would you like to do?")
+        print("1 - Roll the dice")
+        print("2 - Quit")
+        
+        choice = input("Enter your choice: ")
+        
+        # Conditional to check what the user picked
+        if choice == "1":
+            dice_number = roll_dice()  # Call our function!
+            show_result(dice_number)   # Call another function!
+        elif choice == "2":
+            print("Thanks for playing! Goodbye!")
+            break  # 'break' exits the loop
+        else:
+            print("That's not a valid choice. Try 1 or 2.")
+
+# This line starts the program
+main()
